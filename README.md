@@ -20,3 +20,4 @@ Character: * (character), # (walls), O (NPC, white (friendly), hostiles (purple)
 Keys: K (R, Y, B)
 NPC: enemy (obstacle)
  -----------------------------------------------------------------------------------------------
+
