@@ -58,19 +58,17 @@ int main(void) {
 			highlight++;}}
 	
 	if (strcmp(disp[highlight], "Start") == 0) {
-		mvwprintw(stdscr, 2, 2, "NICEEEE");
-		refresh();}
+		
+		mvwprintw(stdscr, 2, 2, "Level  1");
+		refresh();
+
+	}
 
 	if (strcmp(disp[highlight], "Quit") == 0){
 	
-		mvwprintw(stdscr, 2, 2, "Lame");
-		refresh();
+		endwin();
 	
 	}
-
-	refresh();
-	getch();
-	endwin();
 
 	return 0;
 }
