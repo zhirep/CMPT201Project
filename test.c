@@ -2,7 +2,7 @@
 #include<ncurses.h>
 #include<string.h>
 
-int main(void) {
+int main() {
 	initscr(); noecho(); cbreak();
 
 	WINDOW *win = newwin(5, 150, 50, 50);
@@ -10,31 +10,31 @@ int main(void) {
 
 	start_color();
 	init_pair(1, COLOR_RED, COLOR_BLACK);
-	attron(COLOR_PAIR(1));
-	mvprintw(30, 75, "       ____   ____   _      ____   __ __   ______      ____   ____   ____    ____   ____   ");
-	mvprintw(31, 75, "      /  __| /    \\ | |    /    \\ | | | | |  _   \\    /  __| /    \\ |  _ \\  |  __| |  _ \\  ");
-	attroff(COLOR_PAIR(1));
+        attron(COLOR_PAIR(1));
+        mvprintw(30, 75, "       ____   ____   _      ____   __ __   ______      ____   ____   ____    ____   ____   ");
+        mvprintw(31, 75, "      /  __| /    \\ | |    /    \\ | | | | |  _   \\    /  __| /    \\ |  _ \\  |  __| |  _ \\  ");
+        attroff(COLOR_PAIR(1));
 
-	init_pair(2, COLOR_BLUE, COLOR_BLACK);
-	attron(COLOR_PAIR(2));
-	mvprintw(32, 75, "     |  /    | || | | |    | || | | | | | | |_|  |   |  /    | || | | | | | | |_   | | | | ");
-	mvprintw(33, 75, "     |  |    | || | | |    | || | | | | | |  _   /   |  |    | || | | | | | |  _|  | | | |  ");
-	attroff(COLOR_PAIR(2));
-	
+        init_pair(2, COLOR_BLUE, COLOR_BLACK);
+        attron(COLOR_PAIR(2));
+        mvprintw(32, 75, "     |  /    | || | | |    | || | | | | | | |_|  |   |  /    | || | | | | | | |_   | | | | ");
+        mvprintw(33, 75, "     |  |    | || | | |    | || | | | | | |  _   /   |  |    | || | | | | | |  _|  | | | |  ");
+        attroff(COLOR_PAIR(2));
 
-	init_pair(3, COLOR_YELLOW, COLOR_BLACK);
-	attron(COLOR_PAIR(3));
-	mvprintw(34, 75, "     |  \\___ | || | | |__  | || | | |_| | | | | |    |  \\___ | || | | |_| | | |__  | |_| | ");
-	mvprintw(35, 75, "      \\____/ \\____/ \\____/ \\____/ \\_____/ |_| |_|     \\____/ \\____/ \\____/  |____| \\____/ ");
-	attroff(COLOR_PAIR(3));
-	
-	init_pair(4, COLOR_MAGENTA, COLOR_BLACK);
-	attron(COLOR_PAIR(4));
-	mvprintw(36, 75, "    ____________________________________________________________________________________________  ");
-	mvprintw(37, 75, "   /                                                                                            \\ ");
-	attroff(COLOR_PAIR(4));
 
-	mvprintw(38, 75, "   \\____________________________________________________________________________________________/ ");
+        init_pair(3, COLOR_YELLOW, COLOR_BLACK);
+        attron(COLOR_PAIR(3));
+        mvprintw(34, 75, "     |  \\___ | || | | |__  | || | | |_| | | | | |    |  \\___ | || | | |_| | | |__  | |_| | ");
+        mvprintw(35, 75, "      \\____/ \\____/ \\____/ \\____/ \\_____/ |_| |_|     \\____/ \\____/ \\____/  |____| \\____/ ");
+        attroff(COLOR_PAIR(3));
+
+        init_pair(4, COLOR_MAGENTA, COLOR_BLACK);
+        attron(COLOR_PAIR(4));
+        mvprintw(36, 75, "    ____________________________________________________________________________________________  ");
+        mvprintw(37, 75, "   /                                                                                            \\ ");
+        attroff(COLOR_PAIR(4));
+
+        mvprintw(38, 75, "   \\____________________________________________________________________________________________/ ");
 
 	refresh();
 	wrefresh(win);
@@ -61,6 +61,7 @@ int main(void) {
 		
 		mvwprintw(stdscr, 2, 2, "Level  1");
 		refresh();
+		endwin();
 
 	}
 
@@ -72,3 +73,5 @@ int main(void) {
 
 	return 0;
 }
+
+
