@@ -61,6 +61,13 @@ int main(void) {
 		mvwprintw(stdscr, 2, 2, "NICEEEE");
 		refresh();}
 
+	if (strcmp(disp[highlight], "Quit") == 0){
+	
+		mvwprintw(stdscr, 2, 2, "Lame");
+		refresh();
+	
+	}
+
 	refresh();
 	getch();
 	endwin();
