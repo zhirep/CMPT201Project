@@ -2,7 +2,7 @@
 #include<ncurses.h>
 #include<string.h>
 
-int main() {
+int main(void) {
 	initscr(); noecho(); cbreak();
 
 	WINDOW *win = newwin(5, 150, 50, 50);
