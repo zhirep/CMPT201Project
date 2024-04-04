@@ -78,6 +78,11 @@ int main(){
 	return 0;
 }
 
+/*!
+@param **w** - a struct for the window. **l_done** - integer value.
+@return **l_done** - integer value.
+@note This functions draws everything needed for level 1.
+*/
 int level1(WINDOW *w, int l_done) {
 	Player p;
 	Npc n;
@@ -128,6 +133,11 @@ int level1(WINDOW *w, int l_done) {
 	return l_done;
 }
 
+/*!
+@param **w** - a struct for the window. **l_done** - integer value.
+@return **l_done** - integer value.
+@note This functions draws everything needed for level 2.
+*/
 int level2(WINDOW *w, int l_done) {
 	Player p;
 	Door d1, d2, d3;
