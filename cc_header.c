@@ -3,6 +3,11 @@
 #include <ncurses.h>
 #include"cc_header.h"
 
+/*!
+@param **x** & **y** - integer values.
+@return **p** a struct, Player.
+@note This functions creates the struct for the player.
+*/
 Player addPlayer(int x, int y){
 	Player p;
 	p.x = x;
@@ -12,6 +17,11 @@ Player addPlayer(int x, int y){
 	return p;	
 }
 
+/*!
+@param **x**, **y**, & **color** - integer values. **door** - a character.
+@return **d** - a struct, Door.
+@note This functions creates the struct for the doors.
+*/
 Door addDoor(int x, int y, char door, int color){ 
 	Door d;
 	d.x = x;
@@ -41,107 +51,174 @@ Door addDoor(int x, int y, char door, int color){
 }
 
 Npc addNpc(int x, int y){
-
+	Npc n;
+	n.x = x;
+	n.y = y;
+	n.character = '*';
+	return n;
 }
 
+/*!
+@param **p** - a struct.
+@return **p** - a struct.
+@note This function allows the player to move to the right.
+*/
 Player movePlayerRight(Player p){
-
+	start_color();
 	mvaddch(p.y, p.x, ' ');
+
+	init_pair(4, COLOR_MAGENTA, COLOR_BLACK);
+	attron(COLOR_PAIR(4));
 	mvaddch(p.y, p.x+1, p.character);
+	attroff(COLOR_PAIR(4));
+
 	p.x += 1;
 
 	return p;
 }
 
+/*!
+@param **p** - a struct.
+@return **p** - a struct.
+@note This function allows the player to move to the left.
+*/
 Player movePlayerLeft(Player p){
-
+	start_color();
         mvaddch(p.y, p.x, ' ');
+
+	init_pair(4, COLOR_MAGENTA, COLOR_BLACK);
+	attron(COLOR_PAIR(4));
         mvaddch(p.y, p.x-1, p.character);
+	attroff(COLOR_PAIR(4));
         p.x -= 1;
 
         return p;
 }
 
+/*!
+@param **p** - a struct.
+@return **p** - a struct.
+@note This function allows the player to move to up.
+*/
 Player movePlayerUp(Player p){
-
+	start_color();
         mvaddch(p.y, p.x, ' ');
+
+	init_pair(4, COLOR_MAGENTA, COLOR_BLACK);
+	attron(COLOR_PAIR(4));
         mvaddch(p.y-1, p.x, p.character);
+	attroff(COLOR_PAIR(4));
         p.y -= 1;
 
         return p;
 }
 
+/*!
+@param **p** - a struct.
+@return **p** - a struct.
+@note This function allows the player to move to down.
+*/
 Player movePlayerDown(Player p){
-
+	start_color();
         mvaddch(p.y, p.x, ' ');
+
+	init_pair(4, COLOR_MAGENTA, COLOR_BLACK);
+	attron(COLOR_PAIR(4));
         mvaddch(p.y+1, p.x, p.character);
+	attroff(COLOR_PAIR(4));
         p.y += 1;
 
         return p;
 }
 
+/*!
+@param **win** - a window. **p** - a struct. **l_done** - an integer value.
+@return **none**
+@note This function checks if there is a key near the player. If so, the door corresponding to that key opens.
+*/
 void is_green(WINDOW *win, Player p, int l_done) {
 	if (mvinch(p.y-1, p.x)=='/' ) {
 		mvaddch(p.y - 1, p.x, ' ');
 		if (l_done == 0) {
-			mvaddch(14, 20, ' ');}
+			mvaddch(34, 120, ' ');}
 
 		else if (l_done == 1) {
-			mvaddch(19, 26, ' ');}}
+			mvaddch(39, 126, ' ');}}
 
 	else if (mvinch(p.y+1, p.x)=='/') {
 		mvaddch(p.y + 1, p.x, ' ');
 		if (l_done == 0) {
-			mvaddch(14, 20, ' ');}
+			mvaddch(34, 120, ' ');}
 
 		else if (l_done == 1) {
-			mvaddch(19, 26, ' ');}}
+			mvaddch(39, 126, ' ');}}
 
 	else if (mvinch(p.y, p.x - 1)=='/') {
 		mvaddch(p.y, p.x - 1, ' ');
 		if (l_done == 0) {
-			mvaddch(14, 20, ' ');}
+			mvaddch(34, 120, ' ');}
 
 		else if (l_done == 1) {
-			mvaddch(19, 26, ' ');}}
+			mvaddch(39, 126, ' ');}}
+
+	return;
 }		
 
+/*!
+@param **win** - a window. **p** - a struct. **l_done** - an integer value.
+@return **none**
+@note This function checks if there is a key near the player. If so, the door corresponding to that key opens.
+*/
 void is_blue(WINDOW *win, Player p, int l_done) {
 	if (mvinch(p.y-1, p.x)=='!' ) {
 		mvaddch(p.y - 1, p.x, ' ');
 		if (l_done == 0) {
-			mvaddch(7, 3, ' ');}
+			mvaddch(27, 103, ' ');}
 
 		else if (l_done == 1) {
-			mvaddch(17, 17, ' ');}}
+			mvaddch(37, 117, ' ');}}
 
 	else if (mvinch(p.y+1, p.x)=='!') {
 		mvaddch(p.y + 1, p.x, ' ');
 		if (l_done == 0) {
-		        mvaddch(7, 3, ' ');}
+		        mvaddch(27, 103, ' ');}
 
                 else if (l_done == 1) {
-                        mvaddch(17, 17, ' ');}}
+                        mvaddch(37, 117, ' ');}}
+
+	return;
 }	
 
+/*!
+@param **win** - a window. **p** - a struct. **l_done** - an integer value.
+@return **none**
+@note This function checks if there is a key near the player. If so, the door corresponding to that key opens.
+*/
 void is_yellow(WINDOW *win, Player p, int l_done) {
 	if (mvinch(p.y-1, p.x)=='+' ) {
 		mvaddch(p.y - 1, p.x, ' ');
 		if (l_done == 0) {
-                        mvaddch(1, 9, ' ');}
+                        mvaddch(21, 109, ' ');}
 
                 else if (l_done == 1) {
-                        mvaddch(1, 10, ' ');}}
+                        mvaddch(21, 110, ' ');}}
 
 	else if (mvinch(p.y+1, p.x)=='+') {
 		mvaddch(p.y + 1, p.x, ' ');
                 if (l_done == 0) {
-                        mvaddch(1, 9, ' ');}
+                        mvaddch(21, 109, ' ');}
 
                 else if (l_done == 1) {
-                        mvaddch(1, 10, ' ');}}
+                        mvaddch(21, 110, ' ');}}
+
+	return;
 }	
 
+/*!
+@param **win** - a window. **p** - a struct.
+@return **1**
+@note This function checks if the player has reached the end of the maze.
+*/
 int reached_end(WINDOW *win, Player p) {
 	if (mvinch(p.y - 1, p.x) == '$') {
 		p.l1_done = 1;
@@ -150,66 +227,111 @@ int reached_end(WINDOW *win, Player p) {
 
 	if (p.l1_done == 1) {
 		p.l2_done = 1;
+		end_game(win);
 		clear();
 		return 1;}
 }
 
+/*!
+@param **win** - a window.
+@return **none**
+@note This function draws the level 1 maze.
+*/
 void draw_level1(WINDOW *win) {
-	mvprintw(0, 0, "         $            ");
-	mvprintw(1, 0, " ________ ___________ ");
-	mvprintw(2, 0, "|   |      |   |     |");
-	mvprintw(3, 0, "|   |  _   |  _|  _  | ");
-	mvprintw(4, 0, "| | |   |    |   |   |");
-	mvprintw(5, 0, "| | |_  |_   |  _|  _| ");
-	mvprintw(6, 0, "| | | | |    |   |   |");
-	mvprintw(7, 0, "| | | | |  __|_  |_  | ");
-	mvprintw(8, 0, "| |     | |      |!| |");
-	mvprintw(9, 0, "| |_    | |  ____| | |  ");
-	mvprintw(10, 0, "| |+| | |          | |");
-	mvprintw(11, 0, "| | | | |          | |");
-	mvprintw(12, 0, "| | | |_|__________| |");
-	mvprintw(13, 0, "|   |_| |          | | ");
-	mvprintw(14, 0, "|___| |    ________| |");
-	mvprintw(15, 0, "|   | |  _|      |   |");
-	mvprintw(16, 0, "| | | | |    |_  |_| | ");
-	mvprintw(17, 0, "| | |   |   _|/|   | | ");
-	mvprintw(18, 0, "| |        |   |   | | ");
-	mvprintw(19, 0, "| |________|_|   __| | ");
-	mvprintw(20, 0, "|            |       |");
-	mvprintw(21, 0, "|_________   |_______|");
-	mvprintw(22, 0, "          |    |" );
-	mvprintw(23, 0, "          |    |" );
-	mvprintw(24, 0, "          |____|" );
+	mvprintw(20, 100, "         $            ");
+	mvprintw(21, 100, " ________ ___________ ");
+	mvprintw(22, 100, "|   |      |   |     |");
+	mvprintw(23, 100, "|   |  _   |  _|  _  | ");
+	mvprintw(24, 100, "| | |   |    |   |   |");
+	mvprintw(25, 100, "| | |_  |_   |  _|  _| ");
+	mvprintw(26, 100, "| | | | |    |   |   |");
+	mvprintw(27, 100, "| | | | |  __|_  |_  | ");
+	mvprintw(28, 100, "| |     | |      |!| |");
+	mvprintw(29, 100, "| |_    | |  ____| | |  ");
+	mvprintw(30, 100, "| |+| | |          | |");
+	mvprintw(31, 100, "| | | | |          | |");
+	mvprintw(32, 100, "| | | |_|__________| |");
+	mvprintw(33, 100, "|   |_| |          | | ");
+	mvprintw(34, 100, "|___| |    ________| |");
+	mvprintw(35, 100, "|   | |  _|      |   |");
+	mvprintw(36, 100, "| | | | |    |_  |_| | ");
+	mvprintw(37, 100, "| | |   |   _|/|   | | ");
+	mvprintw(38, 100, "| |        |   |   | | ");
+	mvprintw(39, 100, "| |________|_|   __| | ");
+	mvprintw(40, 100, "|            |       |");
+	mvprintw(41, 100, "|_________   |_______|");
+	mvprintw(42, 100, "          |    |" );
+	mvprintw(43, 100, "          |    |" );
+	mvprintw(44, 100, "          |____|" );
+
+	return;
 }
 
+/*!
+@param **win** - a window.
+@return **none**
+@note This function draws the level 2 maze.
+*/
 void draw_level2(WINDOW *win) {
-	mvprintw(0, 0, "          $                ");
-	mvprintw(1, 0, " _________ ________________");
-	mvprintw(2, 0, "|!|      |        |  |     |");
-	mvprintw(3, 0, "| |   _  |   __   |     _  |  ");
-	mvprintw(4, 0, "|    |   | |   |    |  | | |");
-	mvprintw(5, 0, "|__  |  _| |_  |__  |__| | | ");
-	mvprintw(6, 0, "|    | | |   |    | |      |");
-	mvprintw(7, 0, "|   _| | |___|___ | | _____| ");
-	mvprintw(8, 0, "|  | | |          | |      |");
-	mvprintw(9, 0, "|  | | |  ________| |____  |  ");
-	mvprintw(10, 0, "|    | |   |      |      | |");
-	mvprintw(11, 0, "|____| |__ |   ___|_     | |");
-	mvprintw(12, 0, "|      |   |  |     | |  | |");
-	mvprintw(13, 0, "|  __  |___|  |  __ | |  | | ");
-	mvprintw(14, 0, "| |  | |      | |     |  | |");
-	mvprintw(15, 0, "| |  | |  _   | |  ___|  | |");
-	mvprintw(16, 0, "|    |     |  | | |      |+|");
-	mvprintw(17, 0, "|  __|___  |__|_| |______|_|");
-	mvprintw(18, 0, "|    |   | |               |");
-	mvprintw(19, 0, "|    | |   |_  |_____   __ | ");
-	mvprintw(20, 0, "| |    | |     |     | |   |");
-	mvprintw(21, 0, "| |____| |_____|     |_|   | ");
-	mvprintw(22, 0, "|    | | |   |   | | |   | |" );
-	mvprintw(23, 0, "|__  | | |_  |  _| | |  _| |" );
-	mvprintw(24, 0, "|    |       | |/  |   |   |" );
-	mvprintw(25, 0, "|____|_______| |___|___|___| ");
-	mvprintw(26, 0, "            |    |");
-	mvprintw(27, 0, "            |    |");
-	mvprintw(28, 0, "            |____|");
+	mvprintw(20, 100, "          $                ");
+	mvprintw(21, 100, " _________ ________________");
+	mvprintw(22, 100, "|!|      |        |  |     |");
+	mvprintw(23, 100, "| |   _  |   __   |     _  |  ");
+	mvprintw(24, 100, "|    |   | |   |    |  | | |");
+	mvprintw(25, 100, "|__  |  _| |_  |__  |__| | | ");
+	mvprintw(26, 100, "|    | | |   |    | |      |");
+	mvprintw(27, 100, "|   _| | |___|___ | | _____| ");
+	mvprintw(28, 100, "|  | | |          | |      |");
+	mvprintw(29, 100, "|  | | |  ________| |____  |  ");
+	mvprintw(30, 100, "|    | |   |      |      | |");
+	mvprintw(31, 100, "|____| |__ |   ___|_     | |");
+	mvprintw(32, 100, "|      |   |  |     | |  | |");
+	mvprintw(33, 100, "|  __  |___|  |  __ | |  | | ");
+	mvprintw(34, 100, "| |  | |      | |     |  | |");
+	mvprintw(35, 100, "| |  | |  _   | |  ___|  | |");
+	mvprintw(36, 100, "|    |     |  | | |      |+|");
+	mvprintw(37, 100, "|  __|___  |__|_| |______|_|");
+	mvprintw(38, 100, "|    |   | |               |");
+	mvprintw(39, 100, "|    | |   |_  |_____   __ | ");
+	mvprintw(40, 100, "| |    | |     |     | |   |");
+	mvprintw(41, 100, "| |____| |_____|     |_|   | ");
+	mvprintw(42, 100, "|    | | |   |   | | |   | |" );
+	mvprintw(43, 100, "|__  | | |_  |  _| | |  _| |" );
+	mvprintw(44, 100, "|    |       | |/  |   |   |" );
+	mvprintw(45, 100, "|____|_______| |___|___|___| ");
+	mvprintw(46, 100, "            |    |");
+	mvprintw(47, 100, "            |    |");
+	mvprintw(48, 100, "            |____|");
+
+	return;
+}
+
+/*!
+@param **win** - a window.
+@return **none**
+@note This function draws the "congrats" text when the player finishes the game.
+*/
+void end_game(WINDOW *win) {
+	start_color();
+
+	init_pair(5, COLOR_RED, COLOR_BLACK);
+	attron(COLOR_PAIR(5));
+	mvprintw(30, 100, " ___  ___  _   _  ____   ____   ____  _____  ____   _ " );
+	mvprintw(31, 100, "/  _||   ||  \\ | ||  __| |    | |    ||_   _||   _| | |");
+	attroff(COLOR_PAIR(5));
+
+	init_pair(6, COLOR_BLUE, COLOR_BLACK);
+	attron(COLOR_PAIR(6));
+	mvprintw(32, 100, "| |  | | ||   \\| || |  _ | | _| | |  |  | |  |_ |_  | |");
+	attroff(COLOR_PAIR(6));
+
+	init_pair(7, COLOR_YELLOW, COLOR_BLACK);
+	attron(COLOR_PAIR(7));
+	mvprintw(33, 100, "| |_ | | ||     || |_| || __  \\ | __ |  | |  __|  | |_|");
+	attroff(COLOR_PAIR(7));
+
+	init_pair(8, COLOR_MAGENTA, COLOR_BLACK);
+	attron(COLOR_PAIR(8));
+	mvprintw(34, 100, " \\___||___||_| \\__||_____||_| |_ \\|_||_|  |_| |_____|  o ");
+	attroff(COLOR_PAIR(8));
 }
