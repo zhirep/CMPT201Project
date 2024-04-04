@@ -232,6 +232,11 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
 	return;
 }	
 
+/*!
+@param **win** - a window. **p** - a struct.
+@return **none**
+@note This function checks if the player is near the npc, and prints out instructions.
+*/
 void is_cyan(WINDOW *win, Player p) {
         if (mvinch(p.y, p.x-1)=='*' ) {
                 char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
