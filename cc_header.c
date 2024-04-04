@@ -5,7 +5,7 @@
 
 /*!
 @param **x** & **y** - integer values.
-@return **p** a struct, Player.
+@return **p** a struct for the Player.
 @note This functions creates the struct for the player.
 */
 Player addPlayer(int x, int y){
@@ -25,7 +25,7 @@ Player addPlayer(int x, int y){
 
 /*!
 @param **x**, **y**, & **color** - integer values. **door** - a character.
-@return **d** - a struct, Door.
+@return **d** - a struct for the Door.
 @note This functions creates the struct for the doors.
 */
 Door addDoor(int x, int y, char door, int color){ 
@@ -56,6 +56,11 @@ Door addDoor(int x, int y, char door, int color){
 	return d;
 }
 
+/*!
+@param **x** & **y** - integer values.
+@return **n** - a struct for the Npc.
+@note This functions creates the struct for the Npc.
+*/
 Npc addNpc(int x, int y){
 	Npc n;
 	n.x = x;
