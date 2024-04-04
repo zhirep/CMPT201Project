@@ -243,6 +243,8 @@ int reached_end(WINDOW *win, Player p) {
 		end_game(win);
 		clear();
 		return 1;}
+
+	return 0;
 }
 
 /*!
@@ -347,4 +349,6 @@ void end_game(WINDOW *win) {
 	attron(COLOR_PAIR(8));
 	mvprintw(34, 100, " \\___||___||_| \\__||_____||_| |_ \\|_||_|  |_| |_____|  o ");
 	attroff(COLOR_PAIR(8));
+
+	return;
 }
