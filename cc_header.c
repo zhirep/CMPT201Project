@@ -233,22 +233,14 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
 }	
 
 void is_cyan(WINDOW *win, Player p) {
-        if (mvinch(p.y-1, p.x)=='*' ) {
-		int y = 100;
+        if (mvinch(p.y, p.x-1)=='*' ) {
                 char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
-        	for(int i = 0; i < strlen(string); i++){
-			mvaddch(46, y, string[i]);
-			y++;
-		}
+		mvaddstr(46, 100, string);
 	}
 
-        else if (mvinch(p.y+1, p.x)=='*') {
-                int y = 100;
+        else if (mvinch(p.y, p.x+1)=='*') {
                 char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
-                for(int i = 0; i < strlen(string); i++){
-                        mvaddch(46, y, string[i]);
-                        y++;
-                }
+                mvaddstr(46, 100, string);
         }
 
         return;
