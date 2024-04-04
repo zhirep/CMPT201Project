@@ -355,23 +355,23 @@ void end_game() {
 	WINDOW *win = newwin(5, 150, 50, 50);
 	start_color();
 
-	init_pair(5, COLOR_RED, COLOR_BLACK);
+	init_pair(5, COLOR_RED, COLOR_WHITE);
 	attron(COLOR_PAIR(5));
 	mvprintw(30, 100, " ___  ___  _   _  ____   ____   ____  _____  ____   _ " );
 	mvprintw(31, 100, "/  _||   ||  \\ | ||  __| |    | |    ||_   _||   _| | |");
 	attroff(COLOR_PAIR(5));
 
-	init_pair(6, COLOR_BLUE, COLOR_BLACK);
+	init_pair(6, COLOR_BLUE, COLOR_WHITE);
 	attron(COLOR_PAIR(6));
 	mvprintw(32, 100, "| |  | | ||   \\| || |  _ | | _| | |  |  | |  |_ |_  | |");
 	attroff(COLOR_PAIR(6));
 
-	init_pair(7, COLOR_YELLOW, COLOR_BLACK);
+	init_pair(7, COLOR_YELLOW, COLOR_WHITE);
 	attron(COLOR_PAIR(7));
 	mvprintw(33, 100, "| |_ | | ||     || |_| || __  \\ | __ |  | |  __|  | |_|");
 	attroff(COLOR_PAIR(7));
 
-	init_pair(8, COLOR_MAGENTA, COLOR_BLACK);
+	init_pair(8, COLOR_MAGENTA, COLOR_WHITE);
 	attron(COLOR_PAIR(8));
 	mvprintw(34, 100, "\\___||___||_|\\__||_____||_| |_ \\|_||_|  |_| |_____|  o ");
 	attroff(COLOR_PAIR(8));
