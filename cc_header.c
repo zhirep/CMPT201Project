@@ -232,6 +232,20 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
 	return;
 }	
 
+void is_cyan(WINDOW *win, Player p) {
+        if (mvinch(p.y, p.x-1)=='*' ) {
+                char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
+                mvaddstr(46, 100, string);
+        }
+
+        else if (mvinch(p.y, p.x+1)=='*') {
+                char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
+                mvaddstr(46, 100, string);
+        }
+
+        return;
+}
+
 /*!
 @param **win** - a window. **p** - a struct.
 @return **1**
