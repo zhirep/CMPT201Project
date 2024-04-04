@@ -40,6 +40,10 @@ Door addDoor(int x, int y, char door, int color){
 	return d;
 }
 
+Npc addNpc(int x, int y){
+
+}
+
 Player movePlayerRight(Player p){
 
 	mvaddch(p.y, p.x, ' ');

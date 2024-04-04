@@ -16,8 +16,15 @@ typedef struct{
 	char door;
 }Door;
 
+typedef struct{
+	int x;
+	int y;
+	char character;
+}Npc;
+
 Player addPlayer(int x, int y);
 Door addDoor(int x, int y, char door, int color);
+Npc addNpc(int x, int y);
 Player movePlayerRight(Player p);
 Player movePlayerLeft(Player p);
 Player movePlayerUp(Player p);
