@@ -354,7 +354,7 @@ void end_game() {
 
 	init_pair(8, COLOR_MAGENTA, COLOR_BLACK);
 	attron(COLOR_PAIR(8));
-	mvprintw(34, 100, " \\___||___||_| \\__||_____||_| |_ \\|_||_|  |_| |_____|  o ");
+	mvprintw(34, 100, "\\___||___||_| \\__||_____||_| |_ \\|_||_|  |_| |_____|  o ");
 	attroff(COLOR_PAIR(8));
 	
 	char ch = getch();
