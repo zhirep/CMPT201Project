@@ -3,17 +3,17 @@
 #include <ncurses.h>
 
 typedef struct{
-        int x;
-        int y;
-        char character;
-        int l1_done;
-        int l2_done;
+	int x;
+	int y;
+	char character;
+	int l1_done;
+	int l2_done;
 }Player;
 
 typedef struct{
-        int x;
-        int y;
-        char door;
+	int x;
+	int y;
+	char door;
 }Door;
 
 Player addPlayer(int x, int y);
