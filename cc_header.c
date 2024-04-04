@@ -13,6 +13,12 @@ Player addPlayer(int x, int y){
 	p.x = x;
 	p.y = y;
 	p.character = '*';
+	
+	start_color();
+	init_pair(4, COLOR_MAGENTA, COLOR_BLACK);
+        attron(COLOR_PAIR(4));
+        mvaddch(p.y, p.x, p.character);
+        attroff(COLOR_PAIR(4));
 
 	return p;	
 }
@@ -55,6 +61,13 @@ Npc addNpc(int x, int y){
 	n.x = x;
 	n.y = y;
 	n.character = '*';
+	start_color();
+
+	init_pair(5, COLOR_CYAN, COLOR_BLACK);
+	attron(COLOR_PAIR(5));
+	mvaddch(n.y, n.x, n.character);
+	attroff(COLOR_PAIR(5));
+
 	return n;
 }
 
