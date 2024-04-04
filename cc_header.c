@@ -130,7 +130,7 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
                         mvaddch(1, 10, ' ');}}
 
 	else if (mvinch(p.y+1, p.x)=='+') {
-		mvaddch(p.y - 1, p.x, ' ');
+		mvaddch(p.y + 1, p.x, ' ');
                 if (l_done == 0) {
                         mvaddch(1, 9, ' ');}
 
