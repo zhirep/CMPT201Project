@@ -36,4 +36,4 @@ void is_cyan(WINDOW *win, Player p);
 int reached_end(WINDOW *win, Player p);
 void draw_level1(WINDOW *win);
 void draw_level2(WINDOW *win);
-void end_game(WINDOW *win);
+void end_game();
