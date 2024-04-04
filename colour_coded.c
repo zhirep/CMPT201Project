@@ -6,6 +6,11 @@
 int level1(WINDOW *w, int l_done);
 int level2(WINDOW *w, int l_done);
 
+/*!
+@param **none**
+@return **0**
+@note This function starts the game.
+*/
 int main(){
 	int l_done = 0;
 	initscr(); noecho(); cbreak();
@@ -81,7 +86,7 @@ int main(){
 /*!
 @param **w** - a struct for the window. **l_done** - integer value.
 @return **l_done** - integer value.
-@note This functions draws everything needed for level 1.
+@note This function draws everything needed for level 1.
 */
 int level1(WINDOW *w, int l_done) {
 	Player p;
@@ -136,7 +141,7 @@ int level1(WINDOW *w, int l_done) {
 /*!
 @param **w** - a struct for the window. **l_done** - integer value.
 @return **l_done** - integer value.
-@note This functions draws everything needed for level 2.
+@note This function draws everything needed for level 2.
 */
 int level2(WINDOW *w, int l_done) {
 	Player p;
