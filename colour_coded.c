@@ -89,10 +89,10 @@ int level1(WINDOW *w, int l_done) {
 
 	draw_level1(w);	
 
-	p = addPlayer(12, 23);
-	d1 = addDoor(20, 14, '#', 1);
-	d2 = addDoor(3, 7, '&', 2);
-	d3 = addDoor(9, 1, '@', 3);
+	p = addPlayer(112, 43);
+	d1 = addDoor(120, 34, '#', 1);
+	d2 = addDoor(103, 27, '&', 2);
+	d3 = addDoor(109, 21, '@', 3);
 
 	keypad(stdscr, TRUE);
 
@@ -138,10 +138,10 @@ int level2(WINDOW *w, int l_done) {
 
 	draw_level2(w);
 
-	p = addPlayer(14, 27);
-	d1 = addDoor(26, 19, '#', 1);
-	d2 = addDoor(17, 17, '&', 2);
-	d3 = addDoor(10, 1, '@', 3);
+	p = addPlayer(114, 47);
+	d1 = addDoor(126, 39, '#', 1);
+	d2 = addDoor(117, 37, '&', 2);
+	d3 = addDoor(110, 21, '@', 3);
 
 	keypad(stdscr, TRUE);
 
