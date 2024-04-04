@@ -71,6 +71,7 @@ int main(){
 		clear();
 		level1(win, l_done);
         	level2(win, l_done);
+		end_game();
 
 	}
 
