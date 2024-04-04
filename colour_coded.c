@@ -80,6 +80,7 @@ int main(){
 
 int level1(WINDOW *w, int l_done) {
 	Player p;
+	Npc n;
 	Door d1, d2, d3;
 	int ch;
 	int loop = 1;
@@ -90,6 +91,7 @@ int level1(WINDOW *w, int l_done) {
 	draw_level1(w);	
 
 	p = addPlayer(112, 43);
+	n = addNpc(114, 43);
 	d1 = addDoor(120, 34, '#', 1);
 	d2 = addDoor(103, 27, '&', 2);
 	d3 = addDoor(109, 21, '@', 3);
