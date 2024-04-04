@@ -232,20 +232,6 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
 	return;
 }	
 
-void is_cyan(WINDOW *win, Player p) {
-        if (mvinch(p.y, p.x-1)=='*' ) {
-                char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
-		mvaddstr(46, 100, string);
-	}
-
-        else if (mvinch(p.y, p.x+1)=='*') {
-                char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
-                mvaddstr(46, 100, string);
-        }
-
-        return;
-}
-
 /*!
 @param **win** - a window. **p** - a struct.
 @return **1**
@@ -345,7 +331,9 @@ void draw_level2(WINDOW *win) {
 @return **none**
 @note This function draws the "congrats" text when the player finishes the game.
 */
-void end_game(WINDOW *win) {
+void end_game() {
+	initscr(); noecho(); cbreak();
+	WINDOW *win = newwin(5, 150, 50, 50);
 	start_color();
 
 	init_pair(5, COLOR_RED, COLOR_BLACK);
@@ -368,6 +356,8 @@ void end_game(WINDOW *win) {
 	attron(COLOR_PAIR(8));
 	mvprintw(34, 100, " \\___||___||_| \\__||_____||_| |_ \\|_||_|  |_| |_____|  o ");
 	attroff(COLOR_PAIR(8));
-
+	
+	char ch = getch();
+	endwin();
 	return;
 }
