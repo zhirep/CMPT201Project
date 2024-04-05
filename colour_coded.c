@@ -138,6 +138,10 @@ int level1(WINDOW *w, int l_done) {
 			paused = 0;
 		}
 
+		else if (ch == 71 && paused == 0){
+			endwin();
+		}
+
 		is_green(w, p, l_done);
 		is_blue(w, p, l_done);
 		is_yellow(w, p, l_done);
