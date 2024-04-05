@@ -233,14 +233,12 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
 }	
 
 void is_cyan(WINDOW *win, Player p) {
-        if (mvinch(p.y, p.x-1)=='*' ) {
-                char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
-                mvaddstr(46, 100, string);
+        if (mvinch(p.y, p.x-1)=='*' ){
+                mvprintw(46, 80, "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!");
         }
 
         else if (mvinch(p.y, p.x+1)=='*') {
-                char string[] = "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!";
-                mvaddstr(46, 100, string);
+                mvprintw(46, 80, "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!");
         }
 
         return;
@@ -287,6 +285,7 @@ void draw_level1(WINDOW *win) {
 	mvprintw(32, 100, "| | | |_|__________| |");
 	mvprintw(33, 100, "|   |_| |          | | ");
 	mvprintw(34, 100, "|___| |    ________| |");
+	mvprintw(35, 100, "|   | |  _|      |   |");
 	mvprintw(35, 100, "|   | |  _|      |   |");
 	mvprintw(36, 100, "| | | | |    |_  |_| | ");
 	mvprintw(37, 100, "| | |   |   _|/|   | | ");
