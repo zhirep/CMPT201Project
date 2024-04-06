@@ -107,38 +107,37 @@ int level1(WINDOW *w, int l_done) {
 	d2 = addDoor(103, 27, '&', 2);
 	d3 = addDoor(109, 21, '@', 3);
 
-	int paused = 0;
-
 	keypad(stdscr, TRUE);
+
+	int paused = 0;
 
 	while (loop){
 		ch = getch();
 		refresh();
-		if (ch == 70 && paused == 0){
+		
+		if(ch == 70){
 			paused = 1;
-		}
-
-		else if (ch == 70 && paused == 1){
-			paused = 0;
-		}
-
-		else if (ch == 71 && paused == 0){
-			endwin();
+			while (paused == 1){
+				ch = getch();
+				if(ch == 70){
+					paused == 0;
+				}
+			}
 		}
 		
-		else if (ch == KEY_RIGHT && paused == 0){
+		else if (ch == KEY_RIGHT){
 		  if (mvinch(p.y, p.x+1)==' ')
 		    p = movePlayerRight(p);}
 
-		else if (ch == KEY_LEFT && paused == 0){
+		else if (ch == KEY_LEFT){
                   if (mvinch(p.y, p.x-1)==' ')
                     p = movePlayerLeft(p);}
 
-                else if (ch == KEY_UP && paused == 0){
+                else if (ch == KEY_UP){
                   if (mvinch(p.y-1, p.x)==' ')
                     p = movePlayerUp(p);}
 
-		else if (ch == KEY_DOWN && paused == 0){
+		else if (ch == KEY_DOWN){
                   if (mvinch(p.y+1, p.x)==' ')
                     p = movePlayerDown(p);}
 
