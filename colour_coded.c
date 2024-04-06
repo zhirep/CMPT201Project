@@ -145,7 +145,7 @@ int level1(WINDOW *w, int l_done) {
 		is_green(w, p, l_done);
 		is_blue(w, p, l_done);
 		is_yellow(w, p, l_done);
-		is_npc(w, p);
+		is_npc(p);
 		if (reached_end(w, p) == 1) {
 			loop = 0;}}
 
