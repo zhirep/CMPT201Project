@@ -114,7 +114,19 @@ int level1(WINDOW *w, int l_done) {
 	while (loop){
 		ch = getch();
 		refresh();
-		if (ch == KEY_RIGHT && paused == 0){
+		if (ch == 70 && paused == 0){
+			paused = 1;
+		}
+
+		else if (ch == 70 && paused == 1){
+			paused = 0;
+		}
+
+		else if (ch == 71 && paused == 0){
+			endwin();
+		}
+		
+		else if (ch == KEY_RIGHT && paused == 0){
 		  if (mvinch(p.y, p.x+1)==' ')
 		    p = movePlayerRight(p);}
 
@@ -129,18 +141,6 @@ int level1(WINDOW *w, int l_done) {
 		else if (ch == KEY_DOWN && paused == 0){
                   if (mvinch(p.y+1, p.x)==' ')
                     p = movePlayerDown(p);}
-
-		else if (ch == 70 && paused == 0){
-			paused = 1;
-		}
-
-		else if (ch == 70 && paused == 1){
-			paused = 0;
-		}
-
-		else if (ch == 71 && paused == 0){
-			endwin();
-		}
 
 		is_green(w, p, l_done);
 		is_blue(w, p, l_done);
