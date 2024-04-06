@@ -120,7 +120,7 @@ int level1(WINDOW *w, int l_done) {
 			while (paused == 1){
 				ch = getch();
 				if(ch == 70){
-					paused == 0;
+					paused = 0;
 				}
 			}
 		}
