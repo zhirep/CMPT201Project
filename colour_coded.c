@@ -67,6 +67,9 @@ int main(){
 	if (strcmp(disp[highlight], "Start") == 0) {
 		clear();
 		level1(win, l_done);
+		if(l_done == 0){
+			endwin();
+		}
         	level2(win, l_done);
 		end_game();
 
