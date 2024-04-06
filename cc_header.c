@@ -452,8 +452,8 @@ int level1(WINDOW *w, int l_done) {
 		mvprintw(50, 110, "       ");}
 
 		if (ch == 113){
-			ch = getch();
 			while(ch != 121 || ch != 110){
+				ch = getch();
 				if(ch == 121){
 					endwin();
 					l_done = 0;
