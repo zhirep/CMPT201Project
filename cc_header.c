@@ -452,7 +452,7 @@ int level1(WINDOW *w, int l_done) {
 		mvprintw(50, 110, "       ");}
 
 		if (ch == 113){
-			mvprintw(50, 100, "Quit the game? Y/N.");
+			mvprintw(50, 103, "Quit the game? Y/N.");
 			while(ch != 121 || ch != 110){
 				ch = getch();
 				if(ch == 121){
@@ -527,7 +527,8 @@ int level2(WINDOW *w, int l_done) {
 		mvprintw(50, 110, "       ");}
 
 		if (ch == 113){
-			mvprintw(50, 110, "Quit the game? Y/N.");
+			mvprintw(50, 103, "Quit the game? Y/N.");
+			ch = getch();
 			while(ch != 121 || ch != 110){
 				ch = getch();
 				if(ch == 121){
