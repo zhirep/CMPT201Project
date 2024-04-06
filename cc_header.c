@@ -237,7 +237,7 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
 @return **none**
 @note This function checks if the player is near the npc, and prints out instructions.
 */
-void is_cyan(Player p) {
+void is_npc(Player p) {
 	initscr(); noecho(); cbreak();
 	int readKey = 0;
 	WINDOW *win = newwin(30, 80, 1, 1);
