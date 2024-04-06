@@ -453,7 +453,7 @@ int level1(WINDOW *w, int l_done) {
 
 		if (ch == 113){
 			ch = getch();
-			while(ch != 121 && ch != 110){
+			while(ch != 121 || ch != 110){
 				if(ch == 121){
 					endwin();
 					l_done = 0;
@@ -527,10 +527,10 @@ int level2(WINDOW *w, int l_done) {
 
 		if (ch == 113){
 			ch = getch();
-			while(ch != 121 && ch != 110){
+			while(ch != 121 || ch != 110){
 				if(ch == 121){
 					endwin();
-					l_done = 0;
+					l_done = 1;
 					return l_done;
 				}
 			}
@@ -559,5 +559,6 @@ int level2(WINDOW *w, int l_done) {
 			loop = 0;}}
 	
 	endwin();
+	l_done = 2;
 	return l_done;
 }
