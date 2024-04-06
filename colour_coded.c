@@ -73,6 +73,11 @@ int main(){
 		}
 
         	level2(win, l_done);
+
+		if(l_done == 1){
+			endwin();
+		}
+		
 		end_game();
 
 	}
