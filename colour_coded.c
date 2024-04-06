@@ -112,13 +112,13 @@ int level1(WINDOW *w, int l_done) {
 	int paused = 0;
 
 	while (loop){
-		ch = getch();
+		ch = wgetch(win);
 		refresh();
 		
 		if(ch == 70){
 			paused = 1;
 			while (paused == 1){
-				ch = getch();
+				ch = wgetch(win);
 				if(ch == 70){
 					paused = 0;
 				}
