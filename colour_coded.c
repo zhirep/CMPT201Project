@@ -70,12 +70,14 @@ int main(){
 
 		if(l_done == 0){
 			endwin();
+			return 0;
 		}
 
         	level2(win, l_done);
 
 		if(l_done == 1){
 			endwin();
+			return 0;
 		}
 		
 		end_game();
