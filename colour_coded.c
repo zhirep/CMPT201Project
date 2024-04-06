@@ -66,14 +66,14 @@ int main(){
 	
 	if (strcmp(disp[highlight], "Start") == 0) {
 		clear();
-		level1(win, l_done);
+		l_done = level1(win, l_done);
 
 		if(l_done == 0){
 			endwin();
 			return 0;
 		}
 
-        	level2(win, l_done);
+        	l_done = level2(win, l_done);
 
 		if(l_done == 1){
 			endwin();
