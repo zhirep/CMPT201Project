@@ -447,6 +447,10 @@ int level1(WINDOW *w, int l_done) {
 			while (ch != 112) {
 				ch = getch();}}
 
+		if (ch == 113){
+			endwin();
+		}
+
 		if (ch == KEY_RIGHT){
 		  if (mvinch(p.y, p.x+1)==' ')
 		    p = movePlayerRight(p);}
