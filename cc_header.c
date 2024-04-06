@@ -457,7 +457,7 @@ int level1(WINDOW *w, int l_done) {
 				ch = getch();
 				if(ch == 121){
 					endwin();
-					l_done = 1;
+					l_done = 0;
 					return l_done;
 				}
 			}
