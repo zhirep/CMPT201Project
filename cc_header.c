@@ -465,6 +465,7 @@ int level1(WINDOW *w, int l_done) {
 					quit = 0;
 				}
 			}
+		mvprintw(50, 103, "                    ");
 		}
 
 		if (ch == KEY_RIGHT){
@@ -544,6 +545,7 @@ int level2(WINDOW *w, int l_done) {
 					quit = 0;
 				}
 			}
+		mvprintw(50, 103, "                    ");
 		}
 
 		if (ch == KEY_RIGHT){
