@@ -239,6 +239,7 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
 */
 void is_npc(Player p) {
 	initscr(); noecho(); cbreak();
+	start_color();
 	int readKey = 0;
 	WINDOW *win = newwin(30, 80, 1, 1);
 	keypad(win, TRUE);
@@ -247,16 +248,29 @@ void is_npc(Player p) {
 
 		while (readKey != '\n') {
 			mvprintw(1, 1, "The /, !, and + are keys to the coloured doors of the maze.");
+			init_pair(1, COLOR_GREEN, COLOR_BLACK);
+			attron(COLOR_PAIR(1));
 			mvprintw(2, 1, "/ opens green.");
+			attroff(COLOR_PAIR(1));
+
+			init_pair(2, COLOR_BLUE, COLOR_BLACK);
+			attron(COLOR_PAIR(2));
 			mvprintw(3, 1, "! opens blue.");
+			attroff(COLOR_PAIR(2));
+
+			init_pair(3, COLOR_YELLOW, COLOR_BLACK);
+			attron(COLOR_PAIR(3));
 			mvprintw(4, 1, "+ opens yellow.");
+			attroff(COLOR_PAIR(3));
+			
 			mvprintw(5, 1, "Good luck!");
 			mvprintw(6, 1, "Press ENTER to continue.");
 			refresh();
 
 			readKey = wgetch(win);}
 
-		//endwin();
+		for (int i = 0; i < 7; i++) {
+		mvprintw(i, 1, "                                                              ");}
         }
 	return;
 }
