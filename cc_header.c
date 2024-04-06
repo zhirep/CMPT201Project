@@ -448,7 +448,12 @@ int level1(WINDOW *w, int l_done) {
 				ch = getch();}}
 
 		if (ch == 113){
-			endwin();
+			ch = getch();
+			if(ch == 121){
+				endwin();
+				l_done = 0;
+				return l_done;
+			}
 		}
 
 		if (ch == KEY_RIGHT){
