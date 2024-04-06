@@ -436,17 +436,15 @@ int level1(WINDOW *w, int l_done) {
 	d2 = addDoor(103, 27, '&', 2);
 	d3 = addDoor(109, 21, '@', 3);
 
-	int paused = 0;
-
 	keypad(stdscr, TRUE);
 
 	while (loop){
-		ch = getch();
+		ch = getchar();
 		refresh();
 		
 		if (ch == 70) {
 			while (ch != 70) {
-				ch = getch();}}
+				ch = getchar();}}
 
 		if (ch == KEY_RIGHT){
 		  if (mvinch(p.y, p.x+1)==' ')
