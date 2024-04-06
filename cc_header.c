@@ -506,6 +506,7 @@ int level2(WINDOW *w, int l_done) {
 	int ch;
 	int loop = 1;
 	l_done = 1;
+	int quit = 0;
 
 	initscr();	
 	noecho();
@@ -531,14 +532,16 @@ int level2(WINDOW *w, int l_done) {
 		mvprintw(50, 110, "       ");}
 
 		if (ch == 113){
+			quit = 1;
 			mvprintw(50, 103, "Quit the game? Y/N.");
-			ch = getch();
-			while(ch != 121 || ch != 110){
+			while(quit == 1){
 				ch = getch();
 				if(ch == 121){
 					endwin();
 					l_done = 1;
 					return l_done;
+				}else if(ch == 110){
+					quit = 0;
 				}
 			}
 		}
