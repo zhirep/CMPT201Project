@@ -32,7 +32,7 @@ Player movePlayerDown(Player p);
 void is_green(WINDOW *win, Player p, int l_done);
 void is_blue(WINDOW *win, Player p, int l_done);
 void is_yellow(WINDOW *win, Player p,int l_done);
-void is_cyan(WINDOW *win, Player p);
+void is_npc(Player p);
 int reached_end(WINDOW *win, Player p);
 void draw_level1(WINDOW *win);
 void draw_level2(WINDOW *win);
