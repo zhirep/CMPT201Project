@@ -280,12 +280,12 @@ void draw_level1(WINDOW *win) {
 	mvprintw(22, 100, "|   |      |   |     |");
 	mvprintw(23, 100, "|   |  _   |  _|  _  | ");
 	mvprintw(24, 100, "| | |   |    |   |   |");
-	mvprintw(25, 100, "| | |_  |_   |  _|  _| ");
+	mvprintw(25, 100, "| | |_  |___ |  _|  _| ");
 	mvprintw(26, 100, "| | | | |    |   |   |");
 	mvprintw(27, 100, "| | | | |  __|_  |_  | ");
 	mvprintw(28, 100, "| |     | |      |!| |");
 	mvprintw(29, 100, "| |_    | |  ____| | |  ");
-	mvprintw(30, 100, "| |+| | |          | |");
+	mvprintw(30, 100, "| |+| | |    |__   | |");
 	mvprintw(31, 100, "| | | | |          | |");
 	mvprintw(32, 100, "| | | |_|__________| |");
 	mvprintw(33, 100, "|   |_| |          | | ");
@@ -357,25 +357,32 @@ void end_game() {
 	init_pair(5, COLOR_RED, COLOR_BLACK);
 	attron(COLOR_PAIR(5));
 	mvprintw(30, 100, " ___  ___  _   _  ____   ____   ____  _____  ____   _ " );
-	mvprintw(31, 100, "/  _||   ||  \\ | ||  __| |    | |    ||_   _||   _| | |");
+	mvprintw(31, 100, "/  _||   || \\ | ||  __| |    | |    ||_   _||   _| | |");
 	attroff(COLOR_PAIR(5));
 
 	init_pair(6, COLOR_BLUE, COLOR_BLACK);
 	attron(COLOR_PAIR(6));
-	mvprintw(32, 100, "| |  | | ||   \\| || |  _ | | _| | |  |  | |  |_ |_  | |");
+	mvprintw(32, 100, "| |  | | ||  \\| || |  _ | | _| | |  |  | |  |_ |_  | |");
 	attroff(COLOR_PAIR(6));
 
 	init_pair(7, COLOR_YELLOW, COLOR_BLACK);
 	attron(COLOR_PAIR(7));
-	mvprintw(33, 100, "| |_ | | ||     || |_| || __  \\ | __ |  | |  __|  | |_|");
+	mvprintw(33, 100, "| |_ | | ||     || |_| || __ \\ | __ |  | |  __|  | |_|");
 	attroff(COLOR_PAIR(7));
 
 	init_pair(8, COLOR_MAGENTA, COLOR_BLACK);
 	attron(COLOR_PAIR(8));
-	mvprintw(34, 100, "\\___||___||_|\\__||_____||_| |_ \\|_||_|  |_| |_____|  o ");
+	mvprintw(34, 100, "\\___||___||_|\\__||_____||_| |_\\|_||_|  |_| |_____|  o ");
 	attroff(COLOR_PAIR(8));
 	
-	char ch = getch();
+	keypad(win, TRUE);
+	int readKey = 0;
+
+	while (readKey != '\n') {
+		mvprintw(36, 100, "                 Press Enter to quit.");
+		readKey = wgetch(win);
+		refresh();}
+
 	endwin();
 	return;
 }
