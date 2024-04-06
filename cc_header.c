@@ -263,13 +263,15 @@ void is_npc(Player p) {
 			mvprintw(4, 1, "+ opens yellow.");
 			attroff(COLOR_PAIR(3));
 			
-			mvprintw(5, 1, "Good luck!");
-			mvprintw(6, 1, "Press ENTER to continue.");
+			mvprintw(5, 1, "Press P to Pause.");
+			mvprintw(6, 1, "Press Q to Quit.");
+			mvprintw(7, 1, "Good luck!");
+			mvprintw(8, 1, "Press ENTER to continue.");
 			refresh();
 
 			readKey = wgetch(win);}
 
-		for (int i = 0; i < 7; i++) {
+		for (int i = 0; i < 9; i++) {
 		mvprintw(i, 1, "                                                              ");}
         }
 	return;
@@ -445,7 +447,9 @@ int level1(WINDOW *w, int l_done) {
 		if (ch == 112) {
 			ch = getch();
 			while (ch != 112) {
-				ch = getch();}}
+				ch = getch();
+				mvprintw(50, 110, "Paused.");}
+		mvprintw(50, 110, "       ");}
 
 		if (ch == 113){
 			ch = getch();
@@ -517,8 +521,21 @@ int level2(WINDOW *w, int l_done) {
 		if (ch == 112) {
 			ch = getch();
 			while (ch != 112) {
-				ch = getch();}}
-		
+				ch = getch();
+				mvprintw(50, 110, "Paused.");}
+		mvprintw(50, 110, "       ");}
+
+		if (ch == 113){
+			ch = getch();
+			while(ch != 121 && ch != 110){
+				if(ch == 121){
+					endwin();
+					l_done = 0;
+					return l_done;
+				}
+			}
+		}
+
 		if (ch == KEY_RIGHT){
 		  if (mvinch(p.y, p.x+1)==' ')
 		    p = movePlayerRight(p);}
