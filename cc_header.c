@@ -66,12 +66,12 @@ Npc addNpc(int x, int y){
 	n.x = x;
 	n.y = y;
 	n.character = '*';
-	start_color();
+	//start_color();
 
-	init_pair(5, COLOR_CYAN, COLOR_BLACK);
-	attron(COLOR_PAIR(5));
+	//init_pair(5, COLOR_CYAN, COLOR_BLACK);
+	//attron(COLOR_PAIR(5));
 	mvaddch(n.y, n.x, n.character);
-	attroff(COLOR_PAIR(5));
+	//attroff(COLOR_PAIR(5));
 
 	return n;
 }
@@ -237,16 +237,28 @@ void is_yellow(WINDOW *win, Player p, int l_done) {
 @return **none**
 @note This function checks if the player is near the npc, and prints out instructions.
 */
-void is_cyan(WINDOW *win, Player p) {
-        if (mvinch(p.y, p.x-1)=='*' ){
-                mvprintw(46, 80, "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!");
-        }
+void is_cyan(Player p) {
+	initscr(); noecho(); cbreak();
+	int readKey = 0;
+	WINDOW *win = newwin(30, 80, 1, 1);
+	keypad(win, TRUE);
 
-        else if (mvinch(p.y, p.x+1)=='*') {
-                mvprintw(46, 80, "The /, !, and + are keys to the coloured doors of the maze. / opens green, ! opens blue, and + opens yellow. Good luck!");
-        }
+      	if ((mvinch(p.y, p.x-1)=='*' ) || (mvinch(p.y, p.x+1)=='*')){
 
-        return;
+		while (readKey != '\n') {
+			mvprintw(1, 1, "The /, !, and + are keys to the coloured doors of the maze.");
+			mvprintw(2, 1, "/ opens green.");
+			mvprintw(3, 1, "! opens blue.");
+			mvprintw(4, 1, "+ opens yellow.");
+			mvprintw(5, 1, "Good luck!");
+			mvprintw(6, 1, "Press ENTER to continue.");
+			refresh();
+
+			readKey = wgetch(win);}
+
+		//endwin();
+        }
+	return;
 }
 
 /*!
