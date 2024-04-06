@@ -449,10 +449,12 @@ int level1(WINDOW *w, int l_done) {
 
 		if (ch == 113){
 			ch = getch();
-			if(ch == 121){
-				endwin();
-				l_done = 0;
-				return l_done;
+			while(ch != 121 && ch != 110){
+				if(ch == 121){
+					endwin();
+					l_done = 0;
+					return l_done;
+				}
 			}
 		}
 
