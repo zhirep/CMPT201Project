@@ -442,8 +442,8 @@ int level1(WINDOW *w, int l_done) {
 		ch = getchar();
 		refresh();
 		
-		if (ch == 70) {
-			while (ch != 70) {
+		if (ch == 112) {
+			while (ch != 112) {
 				ch = getchar();}}
 
 		if (ch == KEY_RIGHT){
