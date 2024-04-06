@@ -502,6 +502,12 @@ int level2(WINDOW *w, int l_done) {
 	while (loop){
 		ch = getch();
 		refresh();
+
+		if (ch == 112) {
+			ch = getch();
+			while (ch != 112) {
+				ch = getch();}}
+		
 		if (ch == KEY_RIGHT){
 		  if (mvinch(p.y, p.x+1)==' ')
 		    p = movePlayerRight(p);}
